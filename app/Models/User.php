@@ -59,7 +59,7 @@ class User extends Authenticatable
     public function canAccessPanel(Panel $panel): bool
     {
         if($panel->getId() === 'user'){
-            return $this->role === 'user';
+            return $this->role === 'user' ;
         }
         return true;
     }

@@ -54,4 +54,13 @@ class UserRegistration extends Page implements Forms\Contracts\HasForms
             ->send();
         $this->form->fill();
     }
+
+    protected function getFormActions(): array
+    {
+        return [
+            Forms\Components\Actions\Action::make('register')
+                ->label('Register')
+                ->submit('register'),
+        ];
+    }
 }

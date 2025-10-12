@@ -17,7 +17,6 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
-use App\Models\User;
 use App\Filament\Pages\UserRegistration;
 
 class UserPanelProvider extends PanelProvider
@@ -27,7 +26,6 @@ class UserPanelProvider extends PanelProvider
         return $panel
             ->id('user')
             ->path('app')
-            ->tenant(User::class)->tenantRegistration(UserRegistration::class)
             ->login()
             ->colors([
                 'primary' => Color::Amber,
@@ -36,6 +34,7 @@ class UserPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/User/Pages'), for: 'App\\Filament\\User\\Pages')
             ->pages([
                 Pages\Dashboard::class,
+                UserRegistration::class,
             ])
             ->discoverWidgets(in: app_path('Filament/User/Widgets'), for: 'App\\Filament\\User\\Widgets')
             ->widgets([
